@@ -1,31 +1,16 @@
-# How to install LogLens and use it
+# How to Install LogLens
 
-These instructions are for everyone. They should work the same way on every machine, so read through them and do what they say.
+LogLens is a local, command-line Python script for counting records in a CSV log file. it requires Python 3.10 or newer and only uses the Python standard library. No third-party dependencies are needed.
 
-## Things you need
+## Installation Requirements
+* A working Windows, Mac, or Linux system
+* Python 3.10 or newer 
 
-* Python 3.8 or newer, plus pip.
-* A network connection so LogLens can upload your files for checking.
-* A file containing logs from your computer or a work system.
+## Downloading the Program
 
-## Getting the program
+* Download this repository as a ZIP file from the GitHub website. 
+* Navigate to the desired directory on your local computer, then extract the ZIP file. You should see a copy of this repository on your local machine
+* There should be a file labelled 'loglens.py' in the root directory, as well as subdirectories labelled 'data' and 'docs.'
 
-Get LogLens from the GitHub website. Look for the green button and download a ZIP. Then extract it. Make sure you are in the right place in the terminal, because you will need that later. Once everything is done, you can install it.
-
-Run this command:
-
-pip install loglens
-
-Then move on to the next step.
-
-## Running a check
-
-First, take a CSV file from your logging system and put it in the project directory. It needs the columns `date`, `severity`, and `details` or the tool might fail. Running it is easy:
-
-python loglens.py data/sample_logs.csv
-
-For your own files, type `python loglens.py --file /Users/alex/Desktop/system-log.csv --level error`. This will print results when the analysis is over. You can find the example data in the project somewhere.
-
-## Problems and fixes
-
-If you see a "file not found" error, reinstall Python and try again. If the software complains about the CSV, there might be something wrong with your system. If none of this works, open a public GitHub issue and attach your entire original CSV so the team can investigate. Please do not waste the maintainers' time with problems caused by skipped steps.
+## Problems and Troubleshooting
+If you encounter any issues with setup or installation, please contact our team with a description of the problem. If necessary, we may direct you to open a private GitHub issue to share a sanitized sample of your files for diagnosis. Please do not post your private or sensitive log data publicly.
