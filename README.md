@@ -1,6 +1,6 @@
 # LogLens - Find Your Log Problems Fast
 
-LogLens is a simple program that count log records by their severity level. It is intended to make logging accessible to those who are new to it, such as undergraduate computing students and new technical interns. The program runs locally, and does not transmit, upload, or store the input data outside your computer. None of the input files are repaired, rewritten, or otherwise modifed by LogLens.
+LogLens is a simple program that counts log records by their severity level. It is intended to make logging accessible to those who are new to it, such as undergraduate computing students and new technical interns. The program runs locally, and does not transmit, upload, or store the input data outside your computer. None of the input files are repaired, rewritten, or otherwise modifed by LogLens.
 
 ## Knowledge Prerequisites
 
@@ -43,7 +43,7 @@ For example, running
 
 If the severity level is omitted, such as:
 `python loglens.py --file data/sample_logs.csv`
-the expected output is:
+the expected output on the sample data is:
 `Records matching ALL: 6`
 
 To see all valid command-line options, run `python loglens.py --help`.
