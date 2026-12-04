@@ -1,27 +1,52 @@
-# LogLens - find all your log problems fast
+# LogLens - Find Your Log Problems Fast
 
-LogLens is a really simple program that tells you what's happening in your logs. It is useful for developers, IT staff, customers, and anybody who has a computer. You don't really need to know anything about log files to get started. It finds problems in your files, so you can use it to make decisions about your system. Your data is always 100% secure.
+LogLens is a simple program that count log records by their severity level. It is intended to make logging accessible to those who are new to it, such as undergraduate computing students and new technical interns. The program runs locally, and does not transmit, upload, or store the input data outside your computer. None of the input files are repaired, rewritten, or otherwise modifed by LogLens.
 
-## Requirements and things
+## Knowledge Prerequisites
 
-You need Python. Most computers already have it, and version 3.6 or later should be good enough. It works on Windows, Mac, and Linux. Other than that, there is not much to know.
+* Basic understanding of CSV files
+* Knowledge of basic terminal commands
+  
+## Installation
 
-## Get started
+LogLens can be downloaded from this GitHub repository. For specific installation details, see `docs/INSTALL.md`.
 
-First, get the project files from GitHub. Then install the program using `pip install log-lens` and run it by typing `loglens`. If you can't make it work, see docs/INSTALL.md. You probably won't need those instructions.
+## Input Format
 
-## Using the program
+Loglens takes a CSV file as input. it expects CSV column headers named exactly `timestamp`, `level`, and `message`.
+The `level` column accepts 3 values: `INFO`, `WARN`, and `ERROR`. They are case sensitive.
 
-Run the following command after you have found the correct folder:
+An example of the correct structure can be seen below, as well as in this repository under `data/sample_logs.csv`
 
-`loglens --input mylog.csv --severity error`
+| timestamp | level | message |
+| --- | --- | --- |
+| 2026-01-03T09:00:00Z | INFO | Startup complete |
+| 2026-01-03T09:05:00Z | WARN | Memory usage high |
+| 2026-01-03T09:10:00Z | ERROR | Connection lost |
+| 2026-01-03T09:15:00Z | ERROR | Connection lost again |
+| 2026-01-03T09:20:00Z | WARN | Disk capacity low |
 
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
+## Using the Program
 
-## Input format
+The commands in these examples use `python`; on some computers, the Python launcher is `python3` or `py` instead. Adjust according to your system.
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
+Ensure you are in the correct directory with `loglens.py`. To run the program, enter: 
+`python loglens.py --file [logfile].csv --level [level]`
 
-## Questions
+* The --file argument is required, and specifies the location of your CSV file. Replace the `[logfile]` with the correct path on your computer.
+* The --level argument is optional. When omitted, it counts all records. If specifying a level, include one of `INFO`, `WARN`, or `ERROR`.
 
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+The program should output the number of records containing the specified severity level. 
+For example, running
+`python loglens.py --file data/sample_logs.csv --level ERROR` with the sample CSV from above should output:
+`Records matching ERROR: 2`
+
+If the severity level is omitted, such as:
+`python loglens.py --file data/sample_logs.csv`
+the expected output is:
+`Records matching ALL: 6`
+
+To see all valid command-line options, run `python loglens.py --help`.
+
+## Problems and Troubleshooting
+If you encounter any issues with setup or installation, please contact our team with a description of the problem. If necessary, we may direct you to open a private GitHub issue to share a sanitized sample of your files for diagnosis. Please do not post your private or sensitive log data publicly.
